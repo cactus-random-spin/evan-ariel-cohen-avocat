@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+# Preview build. On the real domain replace with:
+# User-agent: *
+# Allow: /
