@@ -1,5 +1,11 @@
 # Сайт Evan Ariel Cohen — Avocat
 
+**Демо онлайн:** https://cactus-random-spin.github.io/evan-ariel-cohen-avocat/  
+(французская версия: добавить `?lang=fr`, английская: `?lang=en`)
+
+Обновить демо: изменить файлы → `git commit -am "..."` → `git push` (через минуту обновится).
+Демо закрыто от Google (`noindex` в index.html и robots.txt): перед запуском на настоящем домене убрать эти строки.
+
 Открыть локально: двойной клик по `index.html`.
 `index.html?nointro` — без интро, `?lang=en` — сразу на английском.
 
