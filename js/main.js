@@ -7,6 +7,7 @@
   /* ---------------- English dictionary (French is the HTML) ---------------- */
   const EN = {
     'brand.sub': 'Attorney at Law',
+    'video.sound': 'Sound on', 'video.caption': 'The office · 35 rue Grignan, Marseille',
     'brand.sub2': 'Member of the Marseille Bar',
     'nav.firm': 'The firm', 'nav.areas': 'Practice areas', 'nav.fees': 'Fees', 'nav.process': 'How it works', 'nav.contact': 'Contact', 'nav.call': 'Call',
     'hero.eyebrow': 'Attorney at Law — Marseille Bar',
@@ -69,8 +70,8 @@
       <h3>Cookies</h3><p>This site uses no advertising cookies or analytics. Only your language preference is stored in your browser.</p>`
   };
   const UI = {
-    fr: { skip: 'Passer', sent: 'Votre messagerie va s\'ouvrir avec la demande pré-remplie. Merci !', invalid: 'Merci de remplir les champs requis et d\'accepter le traitement des données.', title: 'Maître Evan Ariel Cohen — Avocat au Barreau de Marseille', mail: 'Demande de rendez-vous', close: 'Fermer' },
-    en: { skip: 'Skip', sent: 'Your e-mail app will open with the request pre-filled. Thank you!', invalid: 'Please fill in the required fields and accept the data notice.', title: 'Evan Ariel Cohen — Attorney at Law, Marseille', mail: 'Appointment request', close: 'Close' }
+    fr: { skip: 'Passer', sent: 'Votre messagerie va s\'ouvrir avec la demande pré-remplie. Merci !', invalid: 'Merci de remplir les champs requis et d\'accepter le traitement des données.', title: 'Maître Evan Ariel Cohen — Avocat au Barreau de Marseille', mail: 'Demande de rendez-vous', close: 'Fermer', soundOn: 'Activer le son', soundOff: 'Couper le son' },
+    en: { skip: 'Skip', sent: 'Your e-mail app will open with the request pre-filled. Thank you!', invalid: 'Please fill in the required fields and accept the data notice.', title: 'Evan Ariel Cohen — Attorney at Law, Marseille', mail: 'Appointment request', close: 'Close', soundOn: 'Sound on', soundOff: 'Sound off' }
   };
 
   /* ---------------- i18n ---------------- */
@@ -87,18 +88,18 @@
     $$('.modal__close').forEach(b => b.setAttribute('aria-label', UI[lang].close));
     const skip = $('#introSkip'); if (skip) skip.firstChild.nodeValue = UI[lang].skip + ' ';
     try { localStorage.setItem('eac-lang', lang); } catch (e) {}
+    document.dispatchEvent(new Event('eac-lang'));
     const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
   }
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('eac-lang'); } catch (e) {}
-  const initial = q || saved || ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  // French is the default; English only when chosen (button or ?lang=en)
+  const initial = (q === 'en' || q === 'fr') ? q : (saved === 'en' ? 'en' : 'fr');
   if (initial !== 'fr') setLang(initial);
   $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   /* ---------------- Intro ---------------- */
   const intro = $('#intro');
-  const nameEl = $('.intro__name');
-  nameEl.innerHTML = [...nameEl.textContent].map((c, i) => `<span class="ch" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
   let introDone = false;
   function endIntro() {
     if (introDone) return; introDone = true;
@@ -116,7 +117,12 @@
       setTimeout(endIntro, reduce ? 600 : 3900);
     };
     // wait for the fonts so the name never flashes in a fallback face
-    (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve()).then(start);
+    // wait for fonts and the logo images (max 1.5 s) so nothing pops in half-loaded
+    const decode = src => { const i = new Image(); i.src = src; return i.decode ? i.decode().catch(() => {}) : Promise.resolve(); };
+    Promise.race([
+      Promise.all([document.fonts ? document.fonts.ready : null, decode('assets/logo/eac-mark-ivory.png'), decode('assets/logo/eac-name-light.png')]),
+      new Promise(r => setTimeout(r, 1500))
+    ]).then(start);
     $('#introSkip').addEventListener('click', endIntro);
     intro.addEventListener('dblclick', endIntro);
     addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); });
@@ -175,6 +181,24 @@
     location.href = `mailto:evanarielcohen.pro@gmail.com?subject=${encodeURIComponent(UI[lang].mail + ' — ' + d.subject + ' — ' + d.name)}&body=${encodeURIComponent(body)}`;
     status.textContent = UI[lang].sent;
   });
+
+  /* ---------------- Office video (plays only while visible) ---------------- */
+  const video = $('#cabinetVideo'), soundBtn = $('#videoSound');
+  if (video) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { const p = video.play(); if (p) p.catch(() => {}); } else video.pause();
+      }), { threshold: 0.35 }).observe(video);
+    }
+    const label = () => { const on = !video.muted; soundBtn.setAttribute('aria-pressed', String(on)); soundBtn.classList.toggle('on', on); $('[data-i18n]', soundBtn).textContent = (on ? UI[lang].soundOff : UI[lang].soundOn); };
+    soundBtn.addEventListener('click', () => { video.muted = !video.muted; if (video.paused) video.play().catch(() => {}); label(); });
+    // skip the clip's own logo opening (the site intro already shows it): start on the address card and loop from there
+    const START = 6.5;
+    video.addEventListener('loadedmetadata', () => { if (video.currentTime < START) video.currentTime = START; });
+    video.addEventListener('ended', () => { video.currentTime = START; video.play().catch(() => {}); });
+    video.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+    document.addEventListener('eac-lang', label);
+  }
 
   $('#year').textContent = new Date().getFullYear();
 })();
