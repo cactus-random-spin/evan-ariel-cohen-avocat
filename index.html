@@ -33,7 +33,7 @@
   "email": "evanarielcohen.pro@gmail.com",
   "address": {"@type": "PostalAddress", "streetAddress": "69 rue Saint Suffren", "postalCode": "13006", "addressLocality": "Marseille", "addressCountry": "FR"},
   "geo": {"@type": "GeoCoordinates", "latitude": 43.287457, "longitude": 5.380132},
-  "openingHours": "Mo-Fr 09:00-19:00",
+  "openingHours": "Mo-Fr 09:30-19:00",
   "availableLanguage": ["French", "English"]
 }
 </script>
@@ -89,6 +89,7 @@
       <a href="#domaines" data-i18n="nav.areas">Domaines</a>
       <a href="#honoraires" data-i18n="nav.fees">Honoraires</a>
       <a href="#demarche" data-i18n="nav.process">Démarche</a>
+      <a href="#avis" data-i18n="nav.reviews">Les avis</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
       <a class="nav__cta" href="tel:+33635534814"><span data-i18n="nav.call">Appeler</span> · 06 35 53 48 14</a>
     </nav>
@@ -122,6 +123,7 @@
       <div class="card-line"><span class="card-line__label" data-i18n="card.address">Cabinet</span><span class="card-line__value card-line__value--sm">69 rue Saint Suffren<br>13006 Marseille</span></div>
       <div class="card-line"><span class="card-line__label" data-i18n="card.phone">Téléphone</span><a class="card-line__value card-line__value--sm" href="tel:+33635534814">06 35 53 48 14</a></div>
       <div class="card-line"><span class="card-line__label" data-i18n="card.langs">Langues</span><span class="card-line__value card-line__value--sm" data-i18n="card.langsv">Français, anglais</span></div>
+      <div class="card-line"><span class="card-line__label" data-i18n="rev.eyebrow">Avis Google</span><a class="card-line__value card-line__value--sm card-line__rate" href="#avis" aria-label="5,0 / 5 — 77 avis Google"><svg class="stars" viewBox="0 0 120 24" aria-hidden="true"><path transform="translate(0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(24)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(48)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(72)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(96)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/></svg><span data-i18n="rev.rate">5,0 (77)</span></a></div>
       <a class="hero__card-cta" href="#contact" data-i18n="card.cta">Être rappelé sous 24&nbsp;h ouvrées&nbsp;→</a>
     </aside>
   </div>
@@ -257,6 +259,38 @@
   </div>
 </section>
 
+<!-- ============ GOOGLE REVIEWS (figures read on Google on 12/12/2026: 77 reviews, all 5 stars) ============ -->
+<section class="section reviews" id="avis">
+  <div class="container">
+    <div class="section__head section__head--light">
+      <p class="eyebrow reveal" data-i18n="rev.eyebrow">Avis Google</p>
+      <h2 class="section__title reveal" data-i18n="rev.title">La confiance<br><em>de ses clients.</em></h2>
+    </div>
+    <div class="reviews__grid">
+      <div class="score reveal">
+        <p class="score__n" data-i18n="rev.n">5,0</p>
+        <svg class="stars" viewBox="0 0 120 24" aria-hidden="true"><path transform="translate(0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(24)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(48)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(72)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(96)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.8l-6.3 3.5 1.5-7L1.9 9.5 9 8.7z"/></svg>
+        <p class="score__t" data-i18n="rev.count">77 avis sur Google, tous à 5 étoiles</p>
+        <a class="btn btn--gold btn--full" href="https://search.google.com/local/reviews?placeid=ChIJDT17HanByRIRhcTDZND3hbI" target="_blank" rel="noopener" data-i18n="rev.read">Lire les avis</a>
+        <a class="btn btn--line btn--full" href="https://search.google.com/local/writereview?placeid=ChIJDT17HanByRIRhcTDZND3hbI" target="_blank" rel="noopener" data-i18n="rev.write">Laisser un avis</a>
+      </div>
+      <div class="themes reveal">
+        <h3 data-i18n="rev.themes">Les mots des clients</h3>
+        <ul>
+          <li><span data-i18n="rt1">Professionnalisme</span><i style="--v:42"></i><b>42</b></li>
+          <li><span data-i18n="rt2">Écoute</span><i style="--v:36"></i><b>36</b></li>
+          <li><span data-i18n="rt3">Disponibilité</span><i style="--v:22"></i><b>22</b></li>
+          <li><span data-i18n="rt4">Efficacité</span><i style="--v:18"></i><b>18</b></li>
+          <li><span data-i18n="rt5">Compétence</span><i style="--v:12"></i><b>12</b></li>
+          <li><span data-i18n="rt6">Réactivité</span><i style="--v:11"></i><b>11</b></li>
+        </ul>
+        <blockquote><p data-i18n="rev.quote">«&nbsp;Clair et honnête, il va droit au but.&nbsp;»</p><cite data-i18n="rev.cite">Josselin D., avis Google</cite></blockquote>
+      </div>
+    </div>
+    <p class="reviews__note reveal" data-i18n="rev.note">Nombre d'avis Google qui mentionnent chaque qualité. Chiffres relevés le 12 décembre 2026&nbsp;; tous les avis sont consultables sur Google.</p>
+  </div>
+</section>
+
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="container contact__grid">
@@ -267,7 +301,7 @@
         <div><dt data-i18n="c.addr">Adresse</dt><dd>69 rue Saint Suffren<br>13006 Marseille</dd></div>
         <div><dt data-i18n="c.tel">Téléphone</dt><dd><a href="tel:+33635534814">06 35 53 48 14</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:evanarielcohen.pro@gmail.com">evanarielcohen.pro@gmail.com</a></dd></div>
-        <div><dt data-i18n="c.hours">Horaires</dt><dd data-i18n="c.hoursv">Lundi à vendredi, 9&nbsp;h à 19&nbsp;h<br>sur rendez-vous</dd></div>
+        <div><dt data-i18n="c.hours">Horaires</dt><dd data-i18n="c.hoursv">Lundi à vendredi, 9&nbsp;h&nbsp;30 à 19&nbsp;h<br>sur rendez-vous</dd></div>
       </dl>
       <div class="map reveal">
         <iframe title="Plan d'accès — 69 rue Saint Suffren, Marseille" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=5.3756%2C43.2848%2C5.3846%2C43.2901&amp;layer=mapnik&amp;marker=43.287457%2C5.380132"></iframe>
