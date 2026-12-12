@@ -106,12 +106,12 @@
     'f.rights': '© 2026 Evan Ariel Cohen, attorney at the Marseille Bar. All rights reserved.',
     'f.disclaimer': 'General information only, which does not constitute legal advice.',
     'legal.html': `<h2>Legal notice</h2>
-      <h3>Publisher</h3><p>Evan Ariel Cohen, Attorney at Law (Avocat), member of the Marseille Bar<br>Office: 69 rue Saint Suffren, 13006 Marseille, France<br>Phone: +33 6 35 53 48 14 — E-mail: evanarielcohen.pro@gmail.com<br>SIRET: <mark>[to be completed]</mark> — EU VAT no.: <mark>[to be completed]</mark><br>Publication director: Evan Ariel Cohen</p>
-      <h3>Regulated profession</h3><p>Professional title: Avocat (France). Bar: Barreau de Marseille, Maison de l'Avocat, 51 rue Grignan, 13006 Marseille.<br>Professional rules: Law no. 71-1130 of 31 December 1971, Decree no. 91-1197 of 27 November 1991, Decree no. 2023-552 of 30 June 2023 (code of ethics for lawyers), National Internal Rules (RIN), available at www.cnb.avocat.fr.</p>
+      <h3>Publisher</h3><p>Evan Ariel Cohen, Attorney at Law (Avocat), member of the Marseille Bar<br>Office: 69 rue Saint Suffren, 13006 Marseille, France<br>Phone: +33 6 35 53 48 14<br>E-mail: evanarielcohen.pro@gmail.com<br>SIRET: <mark>[to be completed]</mark><br>EU VAT no.: <mark>[to be completed]</mark><br>Publication director: Evan Ariel Cohen</p>
+      <h3>Regulated profession</h3><p>Professional title: Avocat (France). Bar: Barreau de Marseille, Maison de l'Avocat, 51 rue Grignan, 13006 Marseille.<br>Professional rules: Law no.&nbsp;71-1130 of 31 December 1971, Decree no.&nbsp;91-1197 of 27 November 1991, Decree no.&nbsp;2023-552 of 30 June 2023 (code of ethics for lawyers), National Internal Rules (RIN), available at www.cnb.avocat.fr.</p>
       <h3>Professional indemnity insurance</h3><p>Taken out through the Marseille Bar with <mark>[insurer to be completed]</mark>, territorial coverage: France.</p>
-      <h3>Fees</h3><p>Fees are freely agreed with the client and set out in a written fee agreement (article 10 of Law no. 71-1130 of 31 December 1971).</p>
-      <h3>Consumer mediation</h3><p>Pursuant to articles L.612-1 et seq. of the French Consumer Code, in the event of a fee dispute and after a prior written complaint, consumer clients may refer the matter free of charge to the Consumer Mediator for the legal profession, Conseil national des barreaux, 180 boulevard Haussmann, 75008 Paris — mediateur-consommation-avocat.fr.</p>
-      <h3>Hosting</h3><p><mark>[host name, address and phone — to be completed]</mark></p>
+      <h3>Fees</h3><p>Fees are freely agreed with the client and set out in a written fee agreement (article 10 of Law no.&nbsp;71-1130 of 31 December 1971).</p>
+      <h3>Consumer mediation</h3><p>Pursuant to articles L.612-1 et seq. of the French Consumer Code, in the event of a fee dispute and after a prior written complaint, consumer clients may refer the matter free of charge to the Consumer Mediator for the legal profession, Conseil national des barreaux, 180 boulevard Haussmann, 75008 Paris (mediateur-consommation-avocat.fr).</p>
+      <h3>Hosting</h3><p><mark>[host name, address and phone to be completed]</mark></p>
       <h3>Intellectual property</h3><p>The logo, texts and all elements of this site are protected. Any reproduction without permission is prohibited.</p>`,
     'privacy.html': `<h2>Privacy policy</h2>
       <p>The data controller is Evan Ariel Cohen, 69 rue Saint Suffren, 13006 Marseille, France.</p>
