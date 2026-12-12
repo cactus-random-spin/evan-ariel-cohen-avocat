@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques du site — Evan Ariel Cohen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--teal:#0d2f3e;--gold:#a37a25;--line:#e3ddd2;--muted:#5d6d75}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf9f5;color:#1b2a31;font:400 17px/1.6 'Jost','Segoe UI',sans-serif;font-variant-numeric:lining-nums tabular-nums}
+header{background:var(--teal);color:#fff;padding:22px 0}
+.w{width:min(960px,100% - 36px);margin-inline:auto}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header img{width:70px;height:auto;display:block}
+button{background:none;border:0;color:rgba(255,255,255,.65);font:500 14px 'Jost',sans-serif;padding:12px 8px;cursor:pointer;letter-spacing:.08em}
+button[aria-pressed=true]{color:#e3c37d}
+h1{font:500 clamp(32px,5vw,46px)/1.15 'Cormorant Garamond',Georgia,serif;margin:48px 0 6px}
+.sub{color:var(--muted);margin:0 0 34px}
+.now{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}
+.now div{padding:24px 22px;border-right:1px solid var(--line)}
+.now div:last-child{border:0}
+.now span{display:block;font-size:15px;color:var(--muted)}
+.now b{display:block;font:500 38px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--teal);white-space:nowrap}
+h2{font:500 28px/1.2 'Cormorant Garamond',Georgia,serif;margin:48px 0 14px}
+.t{overflow-x:auto;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:13px 22px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;font-size:15px;color:var(--muted)}
+tr:last-child td{border:0}
+.note{color:var(--muted);font-size:15px;margin:22px 0 60px;max-width:68ch}
+.err{color:#9c3527}
+@media(max-width:720px){.now{grid-template-columns:1fr 1fr}.now div:nth-child(2){border-right:0}.now div:nth-child(-n+2){border-bottom:1px solid var(--line)}.now b{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="./"><img src="assets/logo/eac-mark-ivory.webp" width="1400" height="980" alt="EAC"></a>
+<div><button type="button" data-l="fr">FR</button><button type="button" data-l="ru">RU</button></div></div></header>
+<main class="w">
+<h1 id="h1"></h1><p class="sub" id="sub"></p>
+<section class="now" id="now"></section>
+<h2 id="h2"></h2><div class="t"><table id="table"></table></div>
+<p class="note" id="note"></p>
+</main>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), test = q.has('stats-test');
+  const NS = 'eac-avocat-marseille' + (test ? '-test' : ''), API = 'https://abacus.jasoncameron.dev', FIRST = '2026-12';
+  const T = {
+    fr: { h1: 'Fréquentation du site', h2: 'Mois par mois', load: 'Chargement…', people: 'Personnes', visits: 'Visites', total: 'Temps total', avg: 'Temps par visite', month: 'Mois', upd: 'Mois en cours : ', err: 'Les compteurs ne répondent pas pour le moment. Réessayez dans quelques minutes.',
+      note: "Une personne est comptée une fois par mois et par navigateur : la même personne sur son téléphone et son ordinateur compte pour deux. Le temps n'est mesuré que lorsque la page est affichée à l'écran et utilisée, par tranches de 15 secondes.", s: 's', m: 'min', h: 'h' },
+    ru: { h1: 'Посещаемость сайта', h2: 'По месяцам', load: 'Загрузка…', people: 'Людей', visits: 'Посещений', total: 'Всего времени', avg: 'Время за визит', month: 'Месяц', upd: 'Текущий месяц: ', err: 'Счётчики сейчас не отвечают. Попробуйте через несколько минут.',
+      note: 'Один человек считается один раз в месяц на каждый браузер: с телефона и с компьютера он посчитается как двое. Время считается, только пока страница открыта на экране и ею пользуются, шагами по 15 секунд.', s: 'с', m: 'мин', h: 'ч' }
+  };
+  let lang = q.get('lang') === 'ru' ? 'ru' : 'fr', rows = null, failed = false;
+  const $ = id => document.getElementById(id);
+  const dur = s => { const t = T[lang]; s = Math.round(s); if (s < 60) return s + ' ' + t.s; const m = Math.floor(s / 60); if (m < 60) return m + ' ' + t.m + (s % 60 ? ' ' + s % 60 + ' ' + t.s : ''); return Math.floor(m / 60) + ' ' + t.h + ' ' + m % 60 + ' ' + t.m; };
+  const name = k => { const n = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(k + '-15T00:00:00Z')); return n[0].toUpperCase() + n.slice(1); };
+  function draw() {
+    const t = T[lang]; document.documentElement.lang = lang;
+    document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    $('h1').textContent = t.h1; $('h2').textContent = t.h2; $('note').textContent = t.note;
+    $('sub').className = 'sub' + (failed ? ' err' : '');
+    $('sub').textContent = failed ? t.err : rows ? t.upd + name(rows[0].k).toLowerCase() : t.load;
+    if (!rows) return;
+    const f = r => [r.people, r.visits, dur(r.ticks15s * 15), r.visits ? dur(r.ticks15s * 15 / r.visits) : '—'], l = [t.people, t.visits, t.total, t.avg];
+    $('now').innerHTML = f(rows[0]).map((v, i) => `<div><span>${l[i]}</span><b>${v}</b></div>`).join('');
+    $('table').innerHTML = `<thead><tr><th>${t.month}</th>${l.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>` + rows.map(r => `<tr><td>${name(r.k)}</td>${f(r).map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; draw(); });
+  draw();
+  const now = new Date().toISOString().slice(0, 7), months = [];
+  for (let d = new Date(FIRST + '-01T00:00:00Z'); d.toISOString().slice(0, 7) <= now; d.setUTCMonth(d.getUTCMonth() + 1)) months.unshift(d.toISOString().slice(0, 7));
+  let arch = {}; if (!test) try { arch = (await (await fetch('data/stats.json', { cache: 'no-store' })).json()).months || {}; } catch (e) {}
+  const read = async key => { const r = await fetch(`${API}/get/${NS}/${key}`); if (r.status === 404) return 0; if (!r.ok) throw new Error(r.status); return (await r.json()).value; };
+  const out = [];
+  for (const [i, k] of months.entries()) {
+    const r = { k, people: 0, visits: 0, ticks15s: 0, ...arch[k] };
+    // only the last 3 months are read live (older ones are final and come from the archive)
+    if (i < 3) for (const f of ['people', 'visits', 'ticks15s']) try { r[f] = Math.max(r[f], await read(k + '-' + f)); } catch (e) { failed = true; }
+    out.push(r);
+  }
+  rows = out; draw();
+})();
+</script>
+</body>
+</html>
