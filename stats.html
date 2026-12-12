@@ -89,10 +89,10 @@ tbody tr:last-child td{border-bottom:0}
     $('h1').textContent = t.h1; $('h2').textContent = t.h2; $('note').textContent = t.note;
     $('sub').className = 'sub' + (failed ? ' err' : '');
     $('sub').textContent = failed ? t.err : rows ? t.sub : t.load;
-    if (!rows) return;
-    const f = (r, c) => [r.people, r.visits, dur(r.ticks15s * 15, c), r.visits ? dur(r.ticks15s * 15 / r.visits, c) : '—'], l = [t.people, t.visits, t.total, t.avg];
-    $('now').innerHTML = `<div><span>${t.cur}</span><b>${name(rows[0].k)}</b></div>` + f(rows[0]).map((v, i) => `<div><span>${l[i]}</span><b>${v}</b></div>`).join('');
-    $('table').innerHTML = `<thead><tr><th>${t.month}</th>${l.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>` + rows.map(r => `<tr><td>${name(r.k, small.matches ? 'short' : 'long')}</td>${f(r, small.matches).map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
+    const list = rows || [{ k: new Date().toISOString().slice(0, 7) }]; // same frame while loading
+    const f = (r, c) => !rows ? ['…', '…', '…', '…'] : [r.people, r.visits, dur(r.ticks15s * 15, c), r.visits ? dur(r.ticks15s * 15 / r.visits, c) : '—'], l = [t.people, t.visits, t.total, t.avg];
+    $('now').innerHTML = `<div><span>${t.cur}</span><b>${name(list[0].k)}</b></div>` + f(list[0]).map((v, i) => `<div><span>${l[i]}</span><b>${v}</b></div>`).join('');
+    $('table').innerHTML = `<thead><tr><th>${t.month}</th>${l.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>` + list.map(r => `<tr><td>${name(r.k, small.matches ? 'short' : 'long')}</td>${f(r, small.matches).map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
   }
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; history.replaceState(null, '', Object.assign(new URL(location.href), { search: (q.set('lang', lang), q) })); draw(); });
   draw();
@@ -104,7 +104,7 @@ tbody tr:last-child td{border-bottom:0}
   for (const [i, k] of months.entries()) {
     const r = { k, people: 0, visits: 0, ticks15s: 0, ...arch[k] };
     // only the last 3 months are read live (older ones are final and come from the archive)
-    if (i < 3) for (const f of ['people', 'visits', 'ticks15s']) try { r[f] = Math.max(r[f], await read(k + '-' + f)); } catch (e) { failed = true; }
+    if (i < 3) await Promise.all(['people', 'visits', 'ticks15s'].map(async f => { try { r[f] = Math.max(r[f], await read(k + '-' + f)); } catch (e) { failed = true; } }));
     out.push(r);
   }
   rows = out; draw();
