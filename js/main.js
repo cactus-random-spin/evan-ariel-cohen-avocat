@@ -76,7 +76,7 @@
     'proc.eyebrow': 'Process',
     'proc.title': 'Your case,<br><em>step by step.</em>',
     's1.t': 'First contact',
-    's1.p': 'By phone, e-mail or online form. You are called back in one working day.',
+    's1.p': 'By phone, <span class="nb">e-mail</span> or online form. You are called back in one working day.',
     's2.t': 'Consultation',
     's2.p': 'Review of your documents, legal analysis and presentation of the options.',
     's3.t': 'Fee agreement',
@@ -115,7 +115,7 @@
       <h3>Intellectual property</h3><p>The logo, texts and all elements of this site are protected. Any reproduction without permission is prohibited.</p>`,
     'privacy.html': `<h2>Privacy policy</h2>
       <p>The data controller is Evan Ariel Cohen, 69 rue Saint Suffren, 13006 Marseille, France.</p>
-      <h3>Data collected</h3><p>Only the data you choose to send (name, phone, e-mail, message) is used, solely to answer your request and, where applicable, to handle your case. It is covered by professional secrecy.</p>
+      <h3>Data collected</h3><p>Only the data you choose to send (name, phone, <span class="nb">e-mail</span>, message) is used, solely to answer your request and, where applicable, to handle your case. It is covered by professional secrecy.</p>
       <h3>Retention</h3><p>Requests that do not lead to an engagement are deleted within 3 years; client files are kept for the applicable legal period.</p>
       <h3>Your rights</h3><p>Under the GDPR you have the right of access, rectification, erasure, restriction and objection, by writing to evanarielcohen.pro@gmail.com. You may also contact the CNIL (www.cnil.fr).</p>
       <h3>Audience measurement</h3><p>This site uses no cookies. Three anonymous monthly counters (number of people, visits and time spent) tell us how much it is used. They are kept by the Abacus service (abacus.jasoncameron.dev); as with any request on the Internet, your IP address is visible to it, but we do not receive it. Your browser only remembers your language, your current visit and the month of your last visit.</p>

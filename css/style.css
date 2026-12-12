@@ -343,3 +343,6 @@ small .i18n,.footer a .i18n{display:inline-grid;width:auto}
 .contact__list{margin-top:34px}
 .optout{font-size:15px}
 .form__check span{text-wrap:balance}
+.nb{white-space:nowrap}
+sup{line-height:0;font-size:.7em}
+.modal__body p{text-wrap:pretty}
